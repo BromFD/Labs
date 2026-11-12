@@ -1,7 +1,8 @@
 using System.Text;
 using System.Xml.Serialization;
-
-namespace Labs.Lab3;
+using Labs.Lab4;
+using Labs.Lab3;
+namespace Labs;
 
 public class FileManager
 {
@@ -154,6 +155,9 @@ public class FileManager
                         case null:
                             writer.Write("");
                             break;
+                        case GasStation station:
+                            writer.WriteLine(station.Serialize());
+                            break;
                         default:
                             throw new NotSupportedException(
                                 $"Тип {typeof(T).Name} не " +
@@ -205,6 +209,9 @@ public class FileManager
                         case null:
                             writer.Write("");
                             break;
+                        case GasStation station:
+                            writer.WriteLine(station.Serialize());
+                            break;
                         default:
                             throw new NotSupportedException(
                                 $"Тип {typeof(T).Name} не " +
@@ -247,13 +254,16 @@ public class FileManager
                     }
                     else
                     {
-                        while ((line = reader.ReadLine()) != null)
+                        while ((line = reader.ReadLine()) !=
+                               null)
                         {
                             elements.Add(int.Parse(line));
-                        } 
+                        }
                     }
+
                     return (T[])(object)(elements.ToArray());
                 }
+
                 if (typeof(T) == typeof(string))
                 {
                     List<string> elements = [];
@@ -262,6 +272,19 @@ public class FileManager
                     {
                         elements.Add(line);
                     }
+
+                    return (T[])(object)(elements.ToArray());
+                }
+
+                if (typeof(T) == typeof(GasStation))
+                {
+                    List<GasStation> elements = [];
+                    string? line;
+                    while ((line = reader.ReadLine()) != null)
+                    {
+                        elements.Add(new GasStation(line));
+                    }
+
                     return (T[])(object)(elements.ToArray());
                 }
             }
@@ -276,7 +299,8 @@ public class FileManager
         }
         catch (IOException ex)
         {
-            Console.WriteLine($"Ошибка ввода-вывода: {ex.Message}");
+            Console.WriteLine(
+                $"Ошибка ввода-вывода: {ex.Message}");
         }
         return null;
     }
@@ -362,5 +386,21 @@ public class FileManager
             }
         }
         return toys.ToArray();
+    }
+    
+    public static GasStation[] GenerateStations(int size)
+    {
+        List<GasStation> stations = new List<GasStation>();
+        int total = 0;
+        while (total < size)
+        {
+            GasStation station = new GasStation();
+            total += Encoding.UTF8.
+                GetByteCount(station.Serialize())
+                     + Environment.NewLine.Length;;
+            stations.Add(station);
+            
+        }
+        return stations.ToArray();
     }
 }

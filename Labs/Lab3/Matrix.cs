@@ -49,7 +49,8 @@ public class Matrix
                 for (int j = 0; j < n; j++)
                 {
                     int even = rng.Next(0, 50) * 2;
-                    values[i, j] = (i + j) % 2 == 0 ? even : even + 1;
+                    values[i, j] = (i + j) % 2 == 0 
+                        ? even : even + 1;
                 };
             };
         }

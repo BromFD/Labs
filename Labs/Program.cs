@@ -5,6 +5,7 @@ using System.Text;
 using Labs.Lab1;
 using Labs.Lab2;
 using Labs.Lab3;
+using Labs.Lab4;
 namespace Labs;
 
 class Launcher
@@ -34,6 +35,7 @@ class Launcher
 		);
 		menu.Run();
 		*/
+		/*
 		Menu menu = new Menu(
 			greeting: "===================================================================\n" +
 			          "|                  Лабораторная работа номер 3                    |\n" +
@@ -43,6 +45,17 @@ class Launcher
 			taskManager: new Lab3Manager()
 		);
 		menu.Run();
+		*/
+		 Menu menu = new Menu(
+		   	greeting: "===================================================================\n" +
+		   	          "|                  Лабораторная работа номер 4                    |\n" +
+		   	          "===================================================================\n" +
+		   	          "| Введите номер задания и номер задачи.                           |\n" +
+		   	          "===================================================================",
+		   	taskManager: new Lab4Manager()
+		   );
+		   menu.Run();
+		  
 	}
 }
 

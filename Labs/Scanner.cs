@@ -6,7 +6,7 @@ public static class Scanner
     
     public static T GenericInput<T>(
         string message, 
-        string errorMessage,
+        string errorMessage = "Ошибка ввода!",
         Func<T, bool>? condition = null
         )
         where T : struct, IParsable<T>
@@ -39,7 +39,7 @@ public static class Scanner
         int? length = null,
         Func<T[], bool>? condition = null
         )
-        where T : struct, IParsable<T>
+        where T : notnull, IParsable<T>
     {
         condition ??= NothingForArray;
         string input;
@@ -68,9 +68,27 @@ public static class Scanner
         return array!;
     }
     
+    public static List<T> GenericListInput<T>(
+        string separator,
+        string message,
+        string errorMessage,
+        int? length = null,
+        Func<T[], bool>? condition = null
+    )
+        where T : notnull, IParsable<T>
+    {
+        return GenericArrayInput(
+            separator, 
+            message, 
+            errorMessage, 
+            length, 
+            condition
+            ).ToList();
+    }
+    
     public static T? NullableInput<T>(
         string message, 
-        string errorMessage,
+        string errorMessage = "Ошибка ввода!",
         Func<T, bool>? condition = null
     )
         where T : struct, IParsable<T>
