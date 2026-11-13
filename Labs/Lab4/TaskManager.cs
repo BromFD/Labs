@@ -85,7 +85,7 @@ public class Lab4Manager : TaskManager
         int n = Scanner.GenericInput<int>(
             "Введите количество студентов: ",
             "Количество студентов должно быть " +
-            "натуральным числом!");
+            "натуральным числом!", Scanner.IsNatural);
         HashSet<string> allElectives = new HashSet<string>()
         {
             "Основы программирования на Python", 

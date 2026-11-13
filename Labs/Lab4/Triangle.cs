@@ -71,7 +71,7 @@ public class Triangle
     {
         if (sides.Length != 3)
         {
-            Console.WriteLine("Массив сторон треугольника" +
+            Console.WriteLine("Массив сторон треугольника " +
                               "содержит не 3 стороны!");
             A = B = C = null;
         }
