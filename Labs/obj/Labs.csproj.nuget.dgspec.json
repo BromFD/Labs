@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "/home/brom/RiderProjects/Labs/Labs/Labs.csproj": {}
+    "/home/dev/SharpProjects/Labs/Labs/Labs.csproj": {}
   },
   "projects": {
-    "/home/brom/RiderProjects/Labs/Labs/Labs.csproj": {
+    "/home/dev/SharpProjects/Labs/Labs/Labs.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/brom/RiderProjects/Labs/Labs/Labs.csproj",
+        "projectUniqueName": "/home/dev/SharpProjects/Labs/Labs/Labs.csproj",
         "projectName": "Labs",
-        "projectPath": "/home/brom/RiderProjects/Labs/Labs/Labs.csproj",
-        "packagesPath": "/home/brom/.nuget/packages/",
-        "outputPath": "/home/brom/RiderProjects/Labs/Labs/obj/",
+        "projectPath": "/home/dev/SharpProjects/Labs/Labs/Labs.csproj",
+        "packagesPath": "/home/dev/.nuget/packages/",
+        "outputPath": "/home/dev/SharpProjects/Labs/Labs/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "/home/brom/.nuget/NuGet/NuGet.Config"
+          "/home/dev/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
@@ -39,12 +39,22 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.100"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
+          "dependencies": {
+            "NPOI": {
+              "target": "Package",
+              "version": "[2.8.1, )"
+            },
+            "SkiaSharp": {
+              "target": "Package",
+              "version": "[3.119.4, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -56,18 +66,12 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
-          "downloadDependencies": [
-            {
-              "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[10.0.13, 10.0.13]"
-            }
-          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/10.0.113/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "/home/dev/.dotnet/sdk/10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

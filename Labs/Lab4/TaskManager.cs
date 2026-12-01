@@ -170,8 +170,6 @@ public class Lab4Manager : TaskManager
     
     public static void Task510()
     {
-        string parameters;
-        bool created = false;
         Dictionary<int,int> stats = new Dictionary<int, int>()
         {
             { 92, 0 },
