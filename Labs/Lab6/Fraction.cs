@@ -18,6 +18,11 @@ class Fraction : ICloneable, IFraction
 
     private static int LCM(int a, int b)
     {
+        return a * b / GCD(a,b);
+    }
+
+    private static int GCD(int a, int b)
+    {
         int max = Math.Max(a,b);
         int min = Math.Min(a,b);
         int remainder;
@@ -27,7 +32,7 @@ class Fraction : ICloneable, IFraction
             max = min;
             min = remainder;
         } while(remainder != 0);
-        return a * b / max;
+        return max;
     }
 
     public object Clone()
@@ -41,12 +46,15 @@ class Fraction : ICloneable, IFraction
 
     public void ChangeFraction(int nominator, int denominator)
     {
-        _nominator = nominator;
-        _denominator = denominator > 0
-            ? denominator
-            : throw new ArgumentException(
-                "Знаменатель не может быть равен 0"
-                +" или быть отрицательным!");
+        if (denominator == 0)
+        {
+            throw new DivideByZeroException(
+                "Знаменатель не может быть равен 0");
+        }
+        int gcd = Math.Abs(GCD(nominator, denominator));
+        _nominator = (denominator > 0 
+        ? nominator : -nominator) / gcd;
+        _denominator = Math.Abs(denominator) / gcd;
     }
 
     public static Fraction operator +(Fraction f1, Fraction f2)
@@ -84,9 +92,8 @@ class Fraction : ICloneable, IFraction
     public static Fraction operator /(Fraction f1, Fraction f2)
     {
         return new Fraction(
-            f1.Nominator * f2.Denominator 
-            * (f2.Nominator > 0 ? 1 : -1), 
-            f1.Denominator * Math.Abs(f2.Nominator)
+            f1.Nominator * f2.Denominator, 
+            f1.Denominator * f2.Nominator
         );
     }
 
@@ -117,8 +124,8 @@ class Fraction : ICloneable, IFraction
     public static Fraction operator /(Fraction f, int i)
     {
         return new Fraction(
-            f.Nominator * (i > 0 ? 1 : -1), 
-            f.Denominator * Math.Abs(i)
+            f.Nominator, 
+            f.Denominator * i
         );
     }
 
@@ -140,8 +147,8 @@ class Fraction : ICloneable, IFraction
             return false;
         }
 
-        return Nominator == other.Denominator &&
-            other.Nominator == Denominator;
+        return Nominator == other.Nominator &&
+            Denominator == other.Denominator;
     }
 
     public override int GetHashCode()

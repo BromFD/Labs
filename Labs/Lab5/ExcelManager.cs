@@ -12,6 +12,7 @@ class ExcelManager
             throw new InvalidDataException(error);
         }
         _path = path;
+        Console.WriteLine("База данных инициализирована!");
     }
  
     private static bool Validate(string path, out string error)
@@ -67,10 +68,10 @@ class ExcelManager
         using IWorkbook workbook = OpenWorkbook(_path);
  
         ISheet sheet = workbook.GetSheet(sheetName)
-            ?? throw new InvalidDataException($"Лист \"{sheetName}\" не найден.");
+            ?? throw new InvalidDataException($"Таблица с названием \"{sheetName}\" не найдена.");
  
         IRow header = sheet.GetRow(headerPosition)
-            ?? throw new InvalidDataException($"Лист \"{sheetName}\" не содержит заголовка.");
+            ?? throw new InvalidDataException($"Таблица \"{sheetName}\" не содержит заголовка.");
  
         int? colIndex = (
             from i in Enumerable.Range(0, header.LastCellNum)
@@ -100,7 +101,7 @@ class ExcelManager
         using IWorkbook workbook = OpenWorkbook(_path);
  
         ISheet sheet = workbook.GetSheet(sheetName)
-            ?? throw new InvalidDataException($"Лист \"{sheetName}\" не найден.");
+            ?? throw new InvalidDataException($"Таблица с названием \"{sheetName}\" не найдена.");
  
         return ReadRow(sheet, rowIndex);
     }
@@ -121,7 +122,7 @@ class ExcelManager
         using IWorkbook workbook = OpenWorkbook(_path);
  
         ISheet sheet = workbook.GetSheet(sheetName)
-            ?? throw new InvalidDataException($"Лист \"{sheetName}\" не найден.");
+            ?? throw new InvalidDataException($"Таблица с названием \"{sheetName}\" не найдена.");
  
         int since = start ?? sheet.FirstRowNum + 1;
         int to = end ?? sheet.LastRowNum;
@@ -140,7 +141,7 @@ class ExcelManager
         using IWorkbook workbook = OpenWorkbook(_path);
  
         ISheet sheet = workbook.GetSheet(sheetName)
-            ?? throw new InvalidDataException($"Лист \"{sheetName}\" не найден.");
+            ?? throw new InvalidDataException($"Таблица с названием \"{sheetName}\" не найдена.");
  
         return ReadRow(sheet, sheet.FirstRowNum);
     }
@@ -149,7 +150,7 @@ class ExcelManager
     {
         using IWorkbook workbook = OpenWorkbook(_path);
         ISheet sheet = workbook.GetSheet(sheetName)
-            ?? throw new InvalidDataException($"Лист \"{sheetName}\" не найден.");
+            ?? throw new InvalidDataException($"Таблица с названием \"{sheetName}\" не найдена.");
  
         for (int i = sheet.LastRowNum; i > sheet.FirstRowNum; i--)
         {

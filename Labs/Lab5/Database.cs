@@ -22,9 +22,12 @@ public class Database
         delete = new Dictionary<string, Func<string, bool>>
         (StringComparer.OrdinalIgnoreCase)
         {
-            ["магазин"]          = key => Shops.RemoveAll(s => s.Id == key) > 0,
-            ["движение товаров"] = key => Shippings.RemoveAll(s => s.Id == key) > 0,
-            ["товар"]            = key => Products.RemoveAll(p => p.SKU == key) > 0,
+            ["магазин"]          = key => 
+            Shops.RemoveAll(s => s.Id == key) > 0,
+            ["движение товаров"] = key => 
+            Shippings.RemoveAll(s => s.Id == key) > 0,
+            ["товар"]            = key => 
+            Products.RemoveAll(p => p.SKU == key) > 0,
         };
         add = new Dictionary<string, Func<List<string>, bool>>
         (StringComparer.OrdinalIgnoreCase)
@@ -54,20 +57,27 @@ public class Database
  
     public void Load()
     {
-        var shopT = new ShopTranslator(_manager.Headers2String("Магазин"));
-        var shipT = new ShippingTranslator(_manager.Headers2String("Движение товаров"));
-        var prodT = new ProductTranslator(_manager.Headers2String("Товар"));
+        var shopT = new ShopTranslator(
+            _manager.Headers2String("Магазин"));
+        var shipT = new ShippingTranslator(
+            _manager.Headers2String("Движение товаров"));
+        var prodT = new ProductTranslator(
+            _manager.Headers2String("Товар"));
  
-        Shops     = _manager.Rows2List("Магазин").Select(r => new Shop(r, shopT)).ToList();
-        Shippings = _manager.Rows2List("Движение товаров").Select(r => new Shipping(r, shipT)).ToList();
-        Products  = _manager.Rows2List("Товар").Select(r => new Product(r, prodT)).ToList();
+        Shops = _manager.Rows2List("Магазин")
+        .Select(r => new Shop(r, shopT)).ToList();
+        Shippings = _manager.Rows2List("Движение товаров")
+        .Select(r => new Shipping(r, shipT)).ToList();
+        Products = _manager.Rows2List("Товар")
+        .Select(r => new Product(r, prodT)).ToList();
     }
  
     public bool Delete(string key, string sheet)
     {
         if (!delete.TryGetValue(sheet.Trim(), out var erased))
+        {
             throw new ArgumentException($"Таблицы \"{sheet}\" нет в базе.");
- 
+        }
         return erased(key.Trim());
     }
  
@@ -84,7 +94,9 @@ public class Database
     public bool Add(string sheet, List<string> row)
     {
         if (!add.TryGetValue(sheet.Trim(), out var append))
+        {
             throw new ArgumentException($"Таблицы \"{sheet}\" нет в базе.");
+        }
         return append(row);
     }
  

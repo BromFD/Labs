@@ -13,7 +13,7 @@ class FractionMemo : IFraction
 
     public double GetDouble()
     {
-        return _fraction.GetDouble();
+        return _cachedValue ??= _fraction.GetDouble();;
     }
 
     public void ChangeFraction(int nominator, int denominator)

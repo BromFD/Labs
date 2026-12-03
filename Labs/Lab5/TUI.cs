@@ -119,9 +119,9 @@ public class TUI
             _db.Load();
             _q = new Queries(_db);
         }
-        catch (InvalidDataException)
+        catch (InvalidDataException e)
         {
-            Console.WriteLine("Файл не найдён!");
+            Console.WriteLine(e);
             _db = null;
             return;
         }
@@ -221,7 +221,7 @@ public class TUI
                                     or FormatException
                                     or InvalidDataException)
         {
-            Console.WriteLine($"Ошибка ввода: {e.Message}");
+            Console.WriteLine($"{e.Message}");
         }
     }
 
