@@ -60,9 +60,9 @@ class Launcher
 		*/
 
 		
-		new Labs.Lab5.TUI().Run();
+		// new Labs.Lab5.TUI().Run();
 
-		/*
+	
 		Menu menu = new Menu(
 		greeting: "===================================================================\n" +
 					"|                  Лабораторная работа номер 6                    |\n" +
@@ -72,7 +72,7 @@ class Launcher
 		taskManager: new Lab6Manager()
 		);
 		menu.Run();
-		*/
+		
 	}
 }
 

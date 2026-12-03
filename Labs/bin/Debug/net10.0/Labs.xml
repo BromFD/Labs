@@ -1,0 +1,513 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Labs</name>
+    </assembly>
+    <members>
+        <member name="T:Book">
+            <summary>
+            Книга: название, автор и год выпуска.
+            </summary>
+        </member>
+        <member name="P:Book.Title">
+            <summary>
+            Название книги.
+            </summary>
+        </member>
+        <member name="P:Book.Author">
+            <summary>
+            Автор книги.
+            </summary>
+        </member>
+        <member name="P:Book.Year">
+            <summary>
+            Год выпуска книги.
+            </summary>
+        </member>
+        <member name="T:Calculator">
+            <summary>
+            Калькулятор: набор базовых арифметических операций, подходящих под делегат <see cref="T:MathOperation"/>.
+            </summary>
+        </member>
+        <member name="M:Calculator.Add(System.Int32,System.Int32)">
+            <summary>
+            Складывает два числа.
+            </summary>
+            <param name="a">Первое слагаемое.</param>
+            <param name="b">Второе слагаемое.</param>
+            <returns>Сумма <paramref name="a"/> и <paramref name="b"/>.</returns>
+        </member>
+        <member name="M:Calculator.Sub(System.Int32,System.Int32)">
+            <summary>
+            Вычитает второе число из первого.
+            </summary>
+            <param name="a">Уменьшаемое.</param>
+            <param name="b">Вычитаемое.</param>
+            <returns>Разность <paramref name="a"/> и <paramref name="b"/>.</returns>
+        </member>
+        <member name="M:Calculator.Mul(System.Int32,System.Int32)">
+            <summary>
+            Умножает два числа.
+            </summary>
+            <param name="a">Первый множитель.</param>
+            <param name="b">Второй множитель.</param>
+            <returns>Произведение <paramref name="a"/> и <paramref name="b"/>.</returns>
+        </member>
+        <member name="M:Calculator.Calculate(System.Int32,System.Int32,MathOperation)">
+            <summary>
+            Выполняет переданную операцию над двумя числами.
+            </summary>
+            <param name="a">Первый операнд.</param>
+            <param name="b">Второй операнд.</param>
+            <param name="op">Делегат, выполняющий операцию.</param>
+            <returns>Результат выполнения <paramref name="op"/> для <paramref name="a"/> и <paramref name="b"/>.</returns>
+        </member>
+        <member name="T:Cat">
+            <summary>
+            Кот, умеющий мяукать. Реализует интерфейс <see cref="T:IMeowable"/>.
+            </summary>
+        </member>
+        <member name="P:Cat.Name">
+            <summary>
+            Имя кота. Обязательно указывается при создании.
+            </summary>
+        </member>
+        <member name="M:Cat.Meow">
+            <summary>
+            Кот мяукает один раз: выводит на экран «Имя: Мяу!».
+            </summary>
+        </member>
+        <member name="M:Cat.Meows(System.Int32)">
+            <summary>
+            Кот мяукает <paramref name="N"/> раз: выводит на экран «Имя: Мяу-Мяу-...-Мяу!».
+            </summary>
+            <param name="N">Количество мяуканий.</param>
+        </member>
+        <member name="M:Cat.ToString">
+            <summary>
+            Возвращает текстовое представление кота.
+            </summary>
+            <returns>Строка вида «Кот: Имя».</returns>
+        </member>
+        <member name="T:MathOperation">
+            <summary>
+            Делегат математической операции над двумя целыми числами.
+            </summary>
+            <param name="a">Первый операнд.</param>
+            <param name="b">Второй операнд.</param>
+            <returns>Результат выполнения операции.</returns>
+        </member>
+        <member name="T:ListExtensions">
+            <summary>
+            Расширяющие методы для <see cref="T:System.Collections.Generic.List`1"/> целых чисел.
+            </summary>
+            
+        </member>
+        <member name="M:ListExtensions.SumEven(System.Collections.Generic.List{System.Int32})">
+            <summary>
+            Вычисляет сумму только чётных чисел списка.
+            </summary>
+            <param name="list">Список целых чисел.</param>
+            <returns>Сумма чётных элементов списка (0, если чётных элементов нет).</returns>
+        </member>
+        <member name="T:StringExtensions">
+            <summary>
+            Расширяющие методы для <see cref="T:System.String"/>.
+            </summary>
+        </member>
+        <member name="M:StringExtensions.IsPalindrome(System.String)">
+            <summary>
+            Проверяет, является ли строка палиндромом (читается одинаково слева направо и справа налево). Регистр символов учитывается, пустая строка палиндромом не считается.
+            </summary>
+            <param name="str">Проверяемая строка.</param>
+            <returns><c>true</c>, если строка является палиндромом; иначе <c>false</c>.</returns>
+        </member>
+        <member name="T:Fraction">
+            <summary>
+            Обыкновенная дробь. Хранится в сокращённом виде, знаменатель всегда положителен, а знак дроби хранится в числителе. Арифметические операции возвращают новую дробь и не изменяют исходные.
+            </summary>
+        </member>
+        <member name="F:Fraction._nominator">
+            <summary>
+            Числитель дроби.
+            </summary>
+        </member>
+        <member name="F:Fraction._denominator">
+            <summary>
+            Знаменатель дроби (всегда положительный).
+            </summary>
+        </member>
+        <member name="P:Fraction.Nominator">
+            <summary>
+            Числитель дроби (только чтение).
+            </summary>
+        </member>
+        <member name="P:Fraction.Denominator">
+            <summary>
+            Знаменатель дроби (только чтение).
+            </summary>
+        </member>
+        <member name="M:Fraction.#ctor(System.Int32,System.Int32)">
+            <summary>
+            Создаёт дробь с указанными числителем и знаменателем. Дробь сокращается, отрицательный знаменатель переносится в числитель.
+            </summary>
+            <param name="nominator">Числитель.</param>
+            <param name="denominator">Знаменатель.</param>
+            <exception cref="T:System.DivideByZeroException">Если знаменатель равен нулю.</exception>
+        </member>
+        <member name="M:Fraction.LCM(System.Int32,System.Int32)">
+            <summary>
+            Вычисляет наименьшее общее кратное двух чисел через их наибольший общий делитель.
+            </summary>
+            <param name="a">Первое число.</param>
+            <param name="b">Второе число.</param>
+            <returns>Наименьшее общее кратное <paramref name="a"/> и <paramref name="b"/>.</returns>
+        </member>
+        <member name="M:Fraction.GCD(System.Int32,System.Int32)">
+            <summary>
+            Вычисляет наибольший общий делитель двух чисел по алгоритму Евклида.
+            </summary>
+            <param name="a">Первое число.</param>
+            <param name="b">Второе число.</param>
+            <returns>Наибольший общий делитель <paramref name="a"/> и <paramref name="b"/>.</returns>
+            <remarks>
+            Если среди аргументов есть отрицательное число, результат может быть отрицательным, поэтому вызывающий код берёт его по модулю.
+            </remarks>
+        </member>
+        <member name="M:Fraction.Clone">
+            <summary>
+            Создаёт копию дроби: новый объект с теми же значениями числителя и знаменателя.
+            </summary>
+            <returns>Новая дробь, равная исходной.</returns>
+        </member>
+        <member name="M:Fraction.ChangeFraction(System.Int32,System.Int32)">
+            <summary>
+            Устанавливает новые числитель и знаменатель. Дробь сокращается, отрицательный знаменатель переносится в числитель.
+            </summary>
+            <param name="nominator">Новый числитель.</param>
+            <param name="denominator">Новый знаменатель.</param>
+            <exception cref="T:System.DivideByZeroException">Если знаменатель равен нулю.</exception>
+        </member>
+        <member name="M:Fraction.op_Addition(Fraction,Fraction)">
+            <summary>
+            Складывает две дроби (через наименьший общий знаменатель).
+            </summary>
+            <param name="f1">Первая дробь.</param>
+            <param name="f2">Вторая дробь.</param>
+            <returns>Новая дробь — сумма <paramref name="f1"/> и <paramref name="f2"/>.</returns>
+        </member>
+        <member name="M:Fraction.op_Subtraction(Fraction,Fraction)">
+            <summary>
+            Вычитает из первой дроби вторую (через наименьший общий знаменатель).
+            </summary>
+            <param name="f1">Первая дробь.</param>
+            <param name="f2">Вторая дробь.</param>
+            <returns>Новая дробь — разность <paramref name="f1"/> и <paramref name="f2"/>.</returns>
+        </member>
+        <member name="M:Fraction.op_Multiply(Fraction,Fraction)">
+            <summary>
+            Умножает две дроби.
+            </summary>
+            <param name="f1">Первая дробь.</param>
+            <param name="f2">Вторая дробь.</param>
+            <returns>Новая дробь — произведение <paramref name="f1"/> и <paramref name="f2"/>.</returns>
+        </member>
+        <member name="M:Fraction.op_Division(Fraction,Fraction)">
+            <summary>
+            Делит первую дробь на вторую.
+            </summary>
+            <param name="f1">Делимое.</param>
+            <param name="f2">Делитель.</param>
+            <returns>Новая дробь — частное <paramref name="f1"/> и <paramref name="f2"/>.</returns>
+            <exception cref="T:System.DivideByZeroException">Если делитель равен нулю.</exception>
+        </member>
+        <member name="M:Fraction.op_Addition(Fraction,System.Int32)">
+            <summary>
+            Прибавляет к дроби целое число.
+            </summary>
+            <param name="f">Дробь.</param>
+            <param name="i">Целое число.</param>
+            <returns>Новая дробь — сумма <paramref name="f"/> и <paramref name="i"/>.</returns>
+        </member>
+        <member name="M:Fraction.op_Subtraction(Fraction,System.Int32)">
+            <summary>
+            Вычитает из дроби целое число.
+            </summary>
+            <param name="f">Дробь.</param>
+            <param name="i">Целое число.</param>
+            <returns>Новая дробь — разность <paramref name="f"/> и <paramref name="i"/>.</returns>
+        </member>
+        <member name="M:Fraction.op_Multiply(Fraction,System.Int32)">
+            <summary>
+            Умножает дробь на целое число.
+            </summary>
+            <param name="f">Дробь.</param>
+            <param name="i">Целое число.</param>
+            <returns>Новая дробь — произведение <paramref name="f"/> и <paramref name="i"/>.</returns>
+        </member>
+        <member name="M:Fraction.op_Division(Fraction,System.Int32)">
+            <summary>
+            Делит дробь на целое число.
+            </summary>
+            <param name="f">Делимое (дробь).</param>
+            <param name="i">Делитель (целое число).</param>
+            <returns>Новая дробь — частное <paramref name="f"/> и <paramref name="i"/>.</returns>
+            <exception cref="T:System.DivideByZeroException">Если <paramref name="i"/> равно нулю.</exception>
+        </member>
+        <member name="M:Fraction.op_Equality(Fraction,Fraction)">
+            <summary>
+            Сравнивает две дроби по состоянию: они равны, если совпадают числители и знаменатели.
+            </summary>
+            <param name="f1">Первая дробь.</param>
+            <param name="f2">Вторая дробь.</param>
+            <returns><c>true</c>, если дроби равны; иначе <c>false</c>.</returns>
+        </member>
+        <member name="M:Fraction.op_Inequality(Fraction,Fraction)">
+            <summary>
+            Проверяет, что две дроби не равны (см. <see cref="M:Fraction.op_Equality(Fraction,Fraction)"/>).
+            </summary>
+            <param name="f1">Первая дробь.</param>
+            <param name="f2">Вторая дробь.</param>
+            <returns><c>true</c>, если дроби не равны; иначе <c>false</c>.</returns>
+        </member>
+        <member name="M:Fraction.Equals(System.Object)">
+            <summary>
+            Сравнивает дробь с объектом по состоянию: дроби равны, если совпадают числители и знаменатели.
+            </summary>
+            <param name="obj">Объект для сравнения.</param>
+            <returns><c>true</c>, если <paramref name="obj"/> — равная дробь; иначе <c>false</c>.</returns>
+        </member>
+        <member name="M:Fraction.GetHashCode">
+            <summary>
+            Возвращает хэш-код дроби, согласованный с <see cref="M:Fraction.Equals(System.Object)"/>.
+            </summary>
+            <returns>Хэш-код, вычисленный по числителю и знаменателю.</returns>
+        </member>
+        <member name="M:Fraction.ToString">
+            <summary>
+            Возвращает строковое представление дроби.
+            </summary>
+            <returns>Строка вида «числитель/знаменатель».</returns>
+        </member>
+        <member name="T:FractionMemo">
+            <summary>
+            Дробь с кэшированием вещественного значения (декоратор над <see cref="T:IFraction"/>).
+            </summary>
+        </member>
+        <member name="F:FractionMemo._fraction">
+            <summary>
+            Обёрнутая дробь.
+            </summary>
+        </member>
+        <member name="F:FractionMemo._cachedValue">
+            <summary>
+            Закэшированное вещественное значение; <c>null</c>, если оно ещё не вычислялось или было сброшено.
+            </summary>
+        </member>
+        <member name="P:FractionMemo.Nominator">
+            <summary>
+            Числитель обёрнутой дроби.
+            </summary>
+        </member>
+        <member name="P:FractionMemo.Denominator">
+            <summary>
+            Знаменатель обёрнутой дроби.
+            </summary>
+        </member>
+        <member name="M:FractionMemo.#ctor(IFraction)">
+            <summary>
+            Создаёт дробь с кэшированием на основе существующей дроби.
+            </summary>
+            <param name="fraction">Обёртываемая дробь.</param>
+        </member>
+        <member name="M:FractionMemo.GetDouble">
+            <summary>
+            Возвращает вещественное значение дроби. Значение вычисляется один раз и затем берётся из кэша до следующего изменения дроби.
+            </summary>
+            <returns>Результат деления числителя на знаменатель.</returns>
+        </member>
+        <member name="M:FractionMemo.ChangeFraction(System.Int32,System.Int32)">
+            <summary>
+            Устанавливает новые числитель и знаменатель обёрнутой дроби и сбрасывает кэш.
+            </summary>
+            <param name="nominator">Новый числитель.</param>
+            <param name="denominator">Новый знаменатель.</param>
+        </member>
+        <member name="T:Human">
+            <summary>
+            Человек. Пример произвольного класса, реализующего <see cref="T:IMeowable"/>.
+            </summary>
+        </member>
+        <member name="P:Human.Name">
+            <summary>
+            Имя человека.
+            </summary>
+        </member>
+        <member name="P:Human.LastName">
+            <summary>
+            Фамилия человека.
+            </summary>
+        </member>
+        <member name="M:Human.Meow">
+            <summary>
+            Человек «мяукает»: выводит на экран «Фамилия Имя: Ня!».
+            </summary>
+        </member>
+        <member name="T:IFraction">
+            <summary>
+            Интерфейс дроби: доступ к числителю и знаменателю, получение вещественного значения и изменение дроби.
+            </summary>
+        </member>
+        <member name="P:IFraction.Nominator">
+            <summary>
+            Числитель дроби.
+            </summary>
+        </member>
+        <member name="P:IFraction.Denominator">
+            <summary>
+            Знаменатель дроби.
+            </summary>
+        </member>
+        <member name="M:IFraction.GetDouble">
+            <summary>
+            Возвращает вещественное значение дроби.
+            </summary>
+            <returns>Результат деления числителя на знаменатель.</returns>
+        </member>
+        <member name="M:IFraction.ChangeFraction(System.Int32,System.Int32)">
+            <summary>
+            Устанавливает новые числитель и знаменатель дроби. Реализующие классы должны переопределить этот метод.
+            </summary>
+            <param name="nominator">Новый числитель.</param>
+            <param name="denominator">Новый знаменатель.</param>
+        </member>
+        <member name="T:IMeowable">
+            <summary>
+            Интерфейс объекта, способного мяукать.
+            </summary>
+        </member>
+        <member name="M:IMeowable.Meow">
+            <summary>
+            Мяукнуть один раз. Реализующие классы должны переопределить этот метод.
+            </summary>
+        </member>
+        <member name="T:MeowableDecorator">
+            <summary>
+            Декоратор мяукающего объекта: передаёт вызов <see cref="M:IMeowable.Meow"/> обёрнутому объекту и считает количество мяуканий, не изменяя сам объект.
+            </summary>
+        </member>
+        <member name="P:MeowableDecorator.Cat">
+            <summary>
+            Обёрнутый мяукающий объект.
+            </summary>
+        </member>
+        <member name="P:MeowableDecorator.Counter">
+            <summary>
+            Количество мяуканий, выполненных через декоратор.
+            </summary>
+        </member>
+        <member name="M:MeowableDecorator.Meow">
+            <summary>
+            Заставляет обёрнутый объект мяукнуть и увеличивает счётчик мяуканий.
+            </summary>
+        </member>
+        <member name="T:MeowableHelper">
+            <summary>
+            Вспомогательный класс для работы с мяукающими объектами.
+            </summary>
+        </member>
+        <member name="M:MeowableHelper.GetMeows(System.Collections.Generic.IEnumerable{IMeowable})">
+            <summary>
+            Вызывает мяуканье у каждого объекта из набора.
+            </summary>
+            <param name="mewers">Набор мяукающих объектов.</param>
+        </member>
+        <member name="T:Lab6Manager">
+            <summary>
+            Менеджер задач лабораторной работы №6: запускает задания по номеру.
+            </summary>
+        </member>
+        <member name="F:Lab6Manager._tasks">
+            <summary>
+            Словарь задач: ключ — номер задачи (номер задания и подзадачи подряд, например «21»), значение — метод её выполнения.
+            </summary>
+        </member>
+        <member name="M:Lab6Manager.#ctor">
+            <summary>
+            Создаёт менеджер и регистрирует в словаре все задачи лабораторной работы.
+            </summary>
+        </member>
+        <member name="M:Lab6Manager.Call(System.Int32,System.Int32)">
+            <summary>
+            Запускает задачу по номеру. Если задачи с таким номером нет, выводит сообщение об этом.
+            </summary>
+            <param name="part">Номер задания.</param>
+            <param name="task">Номер подзадачи.</param>
+        </member>
+        <member name="M:Lab6Manager.Task11">
+            <summary>
+            Задание 1.1 (базовый делегат). Запрашивает два целых числа и выполняет сложение, вычитание и умножение через экземпляры делегата <see cref="T:MathOperation"/>.
+            </summary>
+        </member>
+        <member name="M:Lab6Manager.Task12">
+            <summary>
+            Задание 1.2 (делегат как параметр). Запрашивает два целых числа и выполняет сложение, вычитание и умножение, передавая методы в <see cref="M:Calculator.Calculate(System.Int32,System.Int32,MathOperation)"/>.
+            </summary>
+        </member>
+        <member name="M:Lab6Manager.Task21">
+            <summary>
+            Задание 2.1 (расширяющий метод для строки). Запрашивает слово и проверяет, является ли оно палиндромом, с помощью <see cref="M:StringExtensions.IsPalindrome(System.String)"/>.
+            </summary>
+        </member>
+        <member name="M:Lab6Manager.Task22">
+            <summary>
+            Задание 2.2 (расширяющий метод для коллекции). Запрашивает список чисел и выводит сумму чётных с помощью <see cref="M:ListExtensions.SumEven(System.Collections.Generic.List{System.Int32})"/>.
+            </summary>
+        </member>
+        <member name="M:Lab6Manager.Task31">
+            <summary>
+            Задание 3.1 (анонимный тип из объекта). Запрашивает данные книги, создаёт <see cref="T:Book"/> и анонимный объект, содержащий только название и автора, и выводит его свойства.
+            </summary>
+        </member>
+        <member name="M:Lab6Manager.Task32">
+            <summary>
+            Задание 3.2 (массив анонимных типов). Генерирует массив из пяти анонимных объектов со случайными координатами X и Y и выводит их.
+            </summary>
+        </member>
+        <member name="M:Lab6Manager.Task41">
+            <summary>
+            Задание 4.1 (кот мяукает). Создаёт кота «Барсик», который мяукает один раз, а затем три раза.
+            </summary>
+        </member>
+        <member name="M:Lab6Manager.Task42">
+            <summary>
+            Задание 4.2 (интерфейс «Мяуканье»). Передаёт в <see cref="M:MeowableHelper.GetMeows(System.Collections.Generic.IEnumerable{IMeowable})"/> двух котов и человека — все объекты, реализующие <see cref="T:IMeowable"/>.
+            </summary>
+        </member>
+        <member name="M:Lab6Manager.Task43">
+            <summary>
+            Задание 4.3 (количество мяуканий). Передаёт кота в метод через декоратор <see cref="T:MeowableDecorator"/> и выводит, сколько раз кот мяукнул.
+            </summary>
+        </member>
+        <member name="M:Lab6Manager.Task51">
+            <summary>
+            Задание 5.1 (дроби). Демонстрирует сложение, вычитание, умножение и деление дробей между собой и с целыми числами, а также вычисляет выражение (f1 + f2) / f3 – 5.
+            </summary>
+        </member>
+        <member name="M:Lab6Manager.Task52">
+            <summary>
+            Задание 5.2 (сравнение дробей). Демонстрирует сравнение дробей по состоянию операторами == и !=.
+            </summary>
+        </member>
+        <member name="M:Lab6Manager.Task53">
+            <summary>
+            Задание 5.3 (клонирование дроби). Клонирует дробь, меняет оригинал и показывает, что клон остался прежним.
+            </summary>
+        </member>
+        <member name="M:Lab6Manager.Task54">
+            <summary>
+            Задание 5.4 (интерфейс и кэширование). Работает с дробью через интерфейс <see cref="T:IFraction"/>, обёрнутую в <see cref="T:FractionMemo"/>, которая кэширует вещественное значение.
+            </summary>
+        </member>
+    </members>
+</doc>

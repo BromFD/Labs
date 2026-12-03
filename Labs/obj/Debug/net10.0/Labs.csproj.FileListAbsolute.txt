@@ -50,3 +50,5 @@
 /home/dev/SharpProjects/Labs/Labs/obj/Debug/net10.0/Labs.pdb
 /home/dev/SharpProjects/Labs/Labs/obj/Debug/net10.0/Labs.genruntimeconfig.cache
 /home/dev/SharpProjects/Labs/Labs/obj/Debug/net10.0/ref/Labs.dll
+/home/dev/SharpProjects/Labs/Labs/bin/Debug/net10.0/Labs.xml
+/home/dev/SharpProjects/Labs/Labs/obj/Debug/net10.0/Labs.xml
