@@ -15,18 +15,18 @@ public class Database
         _manager = new ExcelManager(path);
         s2t = new Dictionary<string, Func<IList>>
         {
-            ["магазин"]          = () => Shops,
+            ["магазин"] = () => Shops,
             ["движение товаров"] = () => Shippings,
-            ["товар"]            = () => Products,
+            ["товар"] = () => Products,
         };
         delete = new Dictionary<string, Func<string, bool>>
         (StringComparer.OrdinalIgnoreCase)
         {
-            ["магазин"]          = key => 
+            ["магазин"] = key => 
             Shops.RemoveAll(s => s.Id == key) > 0,
             ["движение товаров"] = key => 
             Shippings.RemoveAll(s => s.Id == key) > 0,
-            ["товар"]            = key => 
+            ["товар"] = key => 
             Products.RemoveAll(p => p.SKU == key) > 0,
         };
         add = new Dictionary<string, Func<List<string>, bool>>

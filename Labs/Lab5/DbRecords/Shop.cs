@@ -14,8 +14,8 @@ public record Shop
     {
         var row = new string[t.Count];
         row[t["ID магазина"]] = Id ?? "";
-        row[t["Район"]]       = District ?? "";
-        row[t["Адрес"]]       = Address ?? "";
+        row[t["Район"]] = District ?? "";
+        row[t["Адрес"]] = Address ?? "";
         return row.ToList();
     }
 }
